@@ -1,13 +1,13 @@
 #!/bin/bash
 # Impede que programas abram serviços sozinhos, e religa quando precisar.
-# Uso: servicos.sh estado|desligar|ligar adobe|autodesk|epson|todos
+# Uso: servicos.sh estado|desligar|ligar adobe|autodesk|epson|epic|todos
 # Os serviços de /Library/LaunchDaemons são do sistema: só mudam com sudo.
 # SECO=1 mostra os comandos sem rodar. Tudo aqui tem volta.
 set -u
 acao="${1:-}" grupo="${2:-}"
 case "$acao" in estado|desligar|ligar) ;; *) acao="" ;; esac
-case "$grupo" in adobe|autodesk|epson) grupos="$grupo" ;; todos) grupos="adobe autodesk epson" ;; *) grupos="" ;; esac
-[ -n "$acao" ] && [ -n "$grupos" ] || { echo "uso: $0 estado|desligar|ligar adobe|autodesk|epson|todos" >&2; exit 2; }
+case "$grupo" in adobe|autodesk|epson|epic) grupos="$grupo" ;; todos) grupos="adobe autodesk epson epic" ;; *) grupos="" ;; esac
+[ -n "$acao" ] && [ -n "$grupos" ] || { echo "uso: $0 estado|desligar|ligar adobe|autodesk|epson|epic|todos" >&2; exit 2; }
 
 ID="${USUARIO_UID:-${SUDO_UID:-$(id -u)}}"
 roda() { if [ "${SECO:-}" ]; then echo "$*"; else "$@" 2>/dev/null; fi; }
@@ -18,7 +18,8 @@ if [ "$acao" != estado ] && [ -z "${SECO:-}" ] && [ "$(id -u)" != 0 ]; then
 fi
 
 for g in $grupos; do
-  for f in "$HOME"/Library/LaunchAgents/com."$g".*.plist /Library/LaunchAgents/com."$g".*.plist /Library/LaunchDaemons/com."$g".*.plist; do
+  marca="$g"; [ "$g" = epic ] && marca=epicgames
+  for f in "$HOME"/Library/LaunchAgents/com."$marca".*.plist /Library/LaunchAgents/com."$marca".*.plist /Library/LaunchDaemons/com."$marca".*.plist; do
     [ -e "$f" ] || continue
     nome="$(plutil -extract Label raw "$f")"
     case "$f" in /Library/LaunchDaemons/*) dom=system ;; *) dom="gui/$ID" ;; esac
