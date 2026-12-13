@@ -19,3 +19,10 @@ LG o caminho tende a ser bloqueio por DNS.
 Antes de mudar: anotar modem, roteador, quem distribui endereços e DNS, e como voltar atrás.
 Manter um caminho funcionando até a internet. Pi-hole ou AdGuard Home pedem um aparelho
 sempre ligado; conferir o que o modem faz sozinho.
+
+## Para depois: Raycast
+Pedido em 13/12/2026: estudar o Raycast para manter só o que se usa (hoje, a busca em
+Control+Espaço). É um app fechado: os termos provavelmente proíbem engenharia reversa, e
+alterar o app quebra a assinatura dele. Caminhos: (1) ver de fora o que ele faz e gasta e
+desligar o que sobra nos ajustes dele; (2) escrever a nossa busca, só com o que se usa;
+(3) usar o Spotlight.
