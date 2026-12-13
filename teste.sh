@@ -47,7 +47,6 @@ echo "OK foto"
 R="$TMP/analise"; mkdir -p "$R/a" "$R/b"
 dd if=/dev/urandom of="$R/a/um" bs=1024 count=1500 2>/dev/null; cp "$R/a/um" "$R/b/dois"
 dd if=/dev/urandom of="$R/b/outro" bs=1024 count=1500 2>/dev/null
-rel="$(python3 "$DIR/analisar.py" "$R")"
+rel="$(RELATORIOS="$TMP/rel" python3 "$DIR/analisar.py" "$R")"
 grep -q "1 grupos" "$rel" && grep -q "2 x 1 MB" "$rel" && ! grep -q "/outro" "$rel" || { echo "FALHOU: analisar"; exit 1; }
-rm "$rel"
 echo "OK analisar"

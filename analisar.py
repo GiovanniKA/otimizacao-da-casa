@@ -120,9 +120,9 @@ def main():
     saida += [f"- {tam(t)}  última mudança {data(m)}  {n} arq.  {nome}"
               for nome, (t, m, n) in sorted(pastas.items(), key=lambda i: -i[1][0])[:30]]
 
-    destino = os.path.join(os.path.dirname(os.path.realpath(__file__)), "relatorios")
+    destino = os.environ.get("RELATORIOS") or os.path.join(os.path.dirname(os.path.realpath(__file__)), "relatorios")
     os.makedirs(destino, exist_ok=True)
-    arquivo = os.path.join(destino, time.strftime("espaco-%Y-%m-%d_%H%M.md"))
+    arquivo = os.path.join(destino, time.strftime("espaco-%Y-%m-%d_%H%M%S.md"))
     with open(arquivo, "w") as f:
         f.write("\n".join(saida) + "\n")
     print(arquivo)
