@@ -38,6 +38,16 @@ perde ao remover, e o nível abaixo. Some o total por nível. Pergunte quais faz
   arquivos `.plist`.
 - Não use `sudo` nem baixe programas de limpeza.
 
+## Serviços que abrem sozinhos
+`servicos.sh estado todos` mostra Adobe, Autodesk e Epson. `desligar` e `ligar` bloqueiam e
+liberam um grupo (`adobe`, `autodesk`, `epson`). Os serviços do sistema precisam de `sudo`:
+dê o comando para a pessoa rodar no Terminal, nunca peça a senha. Antes de usar um desses
+programas, rode `ligar` para o grupo dele.
+
+## Visível e cancelável
+Antes de qualquer ação, diga o que vai fazer e como desfazer. Não deixe nada rodando em
+segundo plano depois de terminar.
+
 ## 4. Conferir
 Rode `medir.sh` de novo e mostre antes e depois. Se o ganho foi menor que o previsto,
 diga.
