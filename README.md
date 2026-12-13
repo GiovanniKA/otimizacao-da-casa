@@ -11,4 +11,4 @@ Claude Code) que otimiza uma coisa da casa.
 | TV | a criar | não começado |
 
 Toda skill nova segue o [MODELO.md](MODELO.md). O repositório de um tema só é criado
-quando o trabalho nele começar.
+quando o trabalho nele começar. Ideias já levantadas: [PESQUISA.md](PESQUISA.md).
