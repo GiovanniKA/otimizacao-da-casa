@@ -1,13 +1,13 @@
 #!/bin/bash
 # Impede que programas abram serviços sozinhos, e religa quando precisar.
-# Uso: servicos.sh estado|desligar|ligar adobe|autodesk|epson|epic|todos
+# Uso: servicos.sh estado|desligar|ligar adobe|autodesk|epson|epic|steam|java|microsoft|coletor|todos
 # Os serviços de /Library/LaunchDaemons são do sistema: só mudam com sudo.
 # SECO=1 mostra os comandos sem rodar. Tudo aqui tem volta.
 set -u
 acao="${1:-}" grupo="${2:-}"
 case "$acao" in estado|desligar|ligar) ;; *) acao="" ;; esac
-case "$grupo" in adobe|autodesk|epson|epic) grupos="$grupo" ;; todos) grupos="adobe autodesk epson epic" ;; *) grupos="" ;; esac
-[ -n "$acao" ] && [ -n "$grupos" ] || { echo "uso: $0 estado|desligar|ligar adobe|autodesk|epson|epic|todos" >&2; exit 2; }
+case "$grupo" in adobe|autodesk|epson|epic|steam|java|microsoft|coletor) grupos="$grupo" ;; todos) grupos="adobe autodesk epson epic steam java microsoft coletor" ;; *) grupos="" ;; esac
+[ -n "$acao" ] && [ -n "$grupos" ] || { echo "uso: $0 estado|desligar|ligar adobe|autodesk|epson|epic|steam|java|microsoft|coletor|todos" >&2; exit 2; }
 
 ID="${USUARIO_UID:-${SUDO_UID:-$(id -u)}}"
 roda() { if [ "${SECO:-}" ]; then echo "$*"; else "$@" 2>/dev/null; fi; }
@@ -18,7 +18,7 @@ if [ "$acao" != estado ] && [ -z "${SECO:-}" ] && [ "$(id -u)" != 0 ]; then
 fi
 
 for g in $grupos; do
-  marca="$g"; [ "$g" = epic ] && marca=epicgames
+  case "$g" in epic) marca=epicgames ;; steam) marca=valvesoftware ;; java) marca=oracle ;; coletor) marca=minhascartinhas ;; *) marca="$g" ;; esac
   for f in "$HOME"/Library/LaunchAgents/com."$marca".*.plist /Library/LaunchAgents/com."$marca".*.plist /Library/LaunchDaemons/com."$marca".*.plist; do
     [ -e "$f" ] || continue
     nome="$(plutil -extract Label raw "$f")"
@@ -37,6 +37,15 @@ for g in $grupos; do
       roda launchctl bootstrap "$dom" "$f" || true
     fi
   done
+  # A Steam registra um serviço sem arquivo próprio, que fica vivo com ela fechada.
+  if [ "$g" = steam ] && [ "$acao" != estado ] && [ "$(id -u)" != 0 ]; then
+    if [ "$acao" = desligar ]; then
+      roda launchctl disable "gui/$ID/com.valvesoftware.steam.ipctool" && echo "bloqueado: com.valvesoftware.steam.ipctool"
+      roda launchctl bootout "gui/$ID/com.valvesoftware.steam.ipctool" || true
+    else
+      roda launchctl enable "gui/$ID/com.valvesoftware.steam.ipctool" && echo "liberado: com.valvesoftware.steam.ipctool"
+    fi
+  fi
   # Extensão da Adobe dentro do Finder.
   if [ "$g" = adobe ] && [ "$acao" != estado ] && [ "$(id -u)" != 0 ]; then
     modo=use; [ "$acao" = desligar ] && modo=ignore
