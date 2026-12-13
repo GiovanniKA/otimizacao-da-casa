@@ -9,8 +9,13 @@ case "$acao" in estado|desligar|ligar) ;; *) acao="" ;; esac
 case "$grupo" in adobe|autodesk|epson) grupos="$grupo" ;; todos) grupos="adobe autodesk epson" ;; *) grupos="" ;; esac
 [ -n "$acao" ] && [ -n "$grupos" ] || { echo "uso: $0 estado|desligar|ligar adobe|autodesk|epson|todos" >&2; exit 2; }
 
-ID="${SUDO_UID:-$(id -u)}"
+ID="${USUARIO_UID:-${SUDO_UID:-$(id -u)}}"
 roda() { if [ "${SECO:-}" ]; then echo "$*"; else "$@" 2>/dev/null; fi; }
+
+BASE="${PAINEL_DIR:-$HOME/.claude/painel}"
+if [ "$acao" != estado ] && [ -z "${SECO:-}" ] && [ "$(id -u)" != 0 ]; then
+  mkdir -p "$BASE"; printf '%s\t%s\t%s\n' "$(date '+%F %T')" "$acao" "serviços: $grupo" >> "$BASE/registro.log"
+fi
 
 for g in $grupos; do
   for f in "$HOME"/Library/LaunchAgents/com."$g".*.plist /Library/LaunchAgents/com."$g".*.plist /Library/LaunchDaemons/com."$g".*.plist; do
