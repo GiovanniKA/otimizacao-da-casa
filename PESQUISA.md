@@ -14,6 +14,15 @@ Modem de operadora ZTE F6600P, Mac a um cômodo e um corredor de distância.
 Ressalva: o "antes" é uma única medida e todas são do mesmo dia. Vale repetir em outro horário.
 Plano contratado: 750 Mbps. A distância continua sendo o limite principal.
 
+### Largura e canal (mesmo dia)
+| 5 GHz | Baixar (Mbps) | Ping internet médio / pior (ms) |
+|---|---|---|
+| 149, largura Auto | 207 e 236 | 8 / 38 e 7 / 32 |
+| 149, 80 MHz | 201 e 222 | 8 / 26 e 11 / 34 |
+| 36, 80 MHz | 184 | 18 / 125 |
+
+Ficar no 149; 80 MHz ou Auto empatam. O 36 foi pior. Na rede de 2,4 GHz, do mesmo lugar: 27 Mbps.
+
 ## Testado e sem problema
 - DNS: o do modem responde em 7 ms (mediana), igual aos públicos (6 a 9 ms). Não vale trocar por velocidade.
 - MTU 1500, sem VPN.
@@ -40,7 +49,7 @@ de um aparelho da operadora e não são necessários: a tela normal já tem cana
 
 ## Próximos testes, um de cada vez
 1. Modem mais alto e em lugar aberto (sem custo).
-2. 5 GHz: largura fixa em 80 MHz no 149; depois canal 36, para comparar.
+2. Repetir a medida do 149 em outro horário (já agendado).
 3. Só se ainda faltar: cabo, ou um segundo ponto de Wi-Fi. O aparelho é anunciado com EasyMesh, mas não
    achei confirmação de que a operadora libera. Perguntar antes de comprar.
 
