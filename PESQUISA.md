@@ -26,3 +26,23 @@ Control+Espaço). É um app fechado: os termos provavelmente proíbem engenharia
 alterar o app quebra a assinatura dele. Caminhos: (1) ver de fora o que ele faz e gasta e
 desligar o que sobra nos ajustes dele; (2) escrever a nossa busca, só com o que se usa;
 (3) usar o Spotlight.
+
+## Anúncios e rede de casa (2026-12-14)
+
+Testado sem mudar nada:
+- O modem (ZTE F6600P) deixa trocar o DNS entregue à casa: Network > DNS. Valor atual: tudo zero (automático).
+- Control D grátis (76.76.2.2 e 76.76.10.2): 8 ms, 30 de 30 respostas, bloqueia os endereços de anúncio e
+  rastreio da Samsung testados (samsungads, samsungtvads, samsungacr, samsungadhub, acr-us-prd).
+- AdGuard público: bloqueia, mas cerca de 120 ms daqui. NextDNS: rápido (6 ms), mas pede conta e tem
+  limite de 300 mil consultas por mês no plano grátis.
+- A casa não recebe IPv6 (o Mac só tem endereço local), então o bloqueio por DNS não é contornado por ali.
+- Safari já tem o AdGuard; o Chrome não tem bloqueador.
+
+Por ordem de ganho: DNS no modem; desligar na TV "informações de visualização" e "anúncios por interesse";
+uBlock Origin Lite no Chrome; perguntar à operadora sobre um ponto Wi-Fi extra (não confirmado no plano);
+conferir WPS no modem.
+
+Não vale: Pi-hole (pede um aparelho sempre ligado); liberar Telnet ou usar falhas no modem.
+
+Para o tema TV (ler o código antes): [samsung-debloat](https://github.com/ramosand/samsung-debloat) e
+[tv-dns-blocklist](https://github.com/Okazakee/tv-dns-blocklist).
