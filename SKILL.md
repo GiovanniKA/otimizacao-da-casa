@@ -29,3 +29,4 @@ Referência de sinal (dBm): acima de -60 bom; de -60 a -70 razoável; abaixo de 
 - Anote o valor anterior de tudo o que for mudado, em `relatorios/`, para poder desfazer.
 - Avise antes: mudar o Wi-Fi derruba a conexão por alguns segundos, para a casa toda.
 - Nunca: reset de fábrica, atualização de firmware, dados de conexão do provedor (PPPoE).
+- `entrar.command`: a pessoa roda (duplo clique) para digitar a senha no modem. O Claude nunca roda nem lê `~/.modem-senha`.
