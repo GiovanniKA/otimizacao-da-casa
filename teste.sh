@@ -6,7 +6,7 @@ T="$(mktemp -d)"
 falha() { echo "FALHOU: $1"; exit 1; }
 
 ./medir.sh "$T/a" >/dev/null || falha medir
-for k in sinal_dbm canal ping_modem_ms ping_internet_ms baixar_mbps enviar_mbps; do
+for k in anuncios_bloqueados sinal_dbm canal ping_modem_ms ping_internet_ms baixar_mbps enviar_mbps; do
   grep -qE "^$k=-?[0-9]" "$T/a" || falha "sem $k"
 done
 grep -qE '([0-9]{1,3}\.){3}[0-9]|([0-9a-f]{2}:){5}' "$T/a" && falha "vazou endereço"

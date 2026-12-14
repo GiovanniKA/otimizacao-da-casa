@@ -33,6 +33,13 @@ mediana() { sort -n | awk '{ a[NR]=$1 } END { print a[int((NR+1)/2)] }'; }
     /Signal \/ Noise/ && !s { print "sinal_dbm=" $4; print "ruido_dbm=" $7; s=1 }
     /Channel:/ && !c { print "canal=" $2; split($3, g, "("); print "banda_ghz=" g[2]+0; c=1 }
     /Transmit Rate/ && !t { print "taxa_wifi_mbps=" $3; t=1 }'
+  # Bloqueio de anúncios pelo DNS: quantos dos dois endereços de teste voltam vazios ou 0.0.0.0.
+  b=0
+  for d in doubleclick.net samsungads.com; do
+    r="$(dig +short +time=3 +tries=2 "$d" | grep -E '^[0-9.]+$' | head -1)"
+    [ -z "$r" ] || [ "$r" = 0.0.0.0 ] && b=$((b+1))
+  done
+  echo "anuncios_bloqueados=$b"
   ping_de ping_modem "$MODEM"
   ping_de ping_internet 1.1.1.1
   # Mediana de 3 testes: um teste só de velocidade varia muito.
