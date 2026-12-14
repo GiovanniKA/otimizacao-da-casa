@@ -6,7 +6,7 @@ Claude Code) que otimiza uma coisa da casa.
 | Tema | Repositório | Estado |
 |---|---|---|
 | Espaço e desempenho do Mac | `otimizar-mac` | primeira versão |
-| Internet de casa | a criar | não começado |
+| Internet de casa | `otimizar-internet` | antes medido |
 | Bloqueio de anúncios no modem | a criar | não começado |
 | TV | a criar | não começado |
 
