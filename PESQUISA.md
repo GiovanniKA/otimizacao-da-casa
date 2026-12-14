@@ -46,3 +46,7 @@ Não vale: Pi-hole (pede um aparelho sempre ligado); liberar Telnet ou usar falh
 
 Para o tema TV (ler o código antes): [samsung-debloat](https://github.com/ramosand/samsung-debloat) e
 [tv-dns-blocklist](https://github.com/Okazakee/tv-dns-blocklist).
+
+**Aplicado em 2026-12-14:** DNS do modem (Network > DNS) de 0.0.0.0 para 76.76.2.2 e 76.76.10.2.
+Para desfazer: zerar os oito campos e Apply. Conferido do Mac: bloqueia doubleclick e samsungads, e
+Google, Globo, Netflix, YouTube e GitHub abrem. Wi-Fi em WPA2-AES; não há opção de WPS nas telas vistas.
