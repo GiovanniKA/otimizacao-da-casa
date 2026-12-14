@@ -20,6 +20,11 @@ Referência de sinal (dBm): acima de -60 bom; de -60 a -70 razoável; abaixo de 
 
 ## Modem
 
+- Primeiro teste barato: se o 5 GHz está em Auto num canal de 100 a 128, experimente o 149 (ver PESQUISA.md).
+- Depois do Apply o computador pode voltar na rede de 2,4 GHz: confira `banda_ghz` antes de comparar.
+- A sessão do modem expira rápido; peça para a pessoa entrar só na hora de mexer.
+- Para clicar no modem é preciso o Chrome com a extensão do Claude: o navegador do app recusa o certificado.
+
 - Quem entra na tela do modem é a pessoa, no navegador dela. Nunca digite a senha nem a grave.
 - Anote o valor anterior de tudo o que for mudado, em `relatorios/`, para poder desfazer.
 - Avise antes: mudar o Wi-Fi derruba a conexão por alguns segundos, para a casa toda.
