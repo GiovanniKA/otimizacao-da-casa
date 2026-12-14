@@ -1,7 +1,7 @@
 # otimizar-mac
 
 Skill para otimizar espaço e desempenho do Mac. Faz parte do projeto
-[otimizacao-base](https://github.com/GiovanniKA/otimizacao-base).
+[Otimização da casa](../README.md).
 
 ## Instalar
 Na pasta do repositório:

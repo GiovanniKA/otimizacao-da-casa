@@ -1,14 +1,13 @@
-# otimizacao-base
+# Otimização da casa
 
-Projeto Otimização: vários repositórios pequenos, cada um com uma skill (um comando do
-Claude Code) que otimiza uma coisa da casa.
+Skills (comandos do Claude Code) que medem e melhoram uma coisa da casa de cada vez. Cada uma mede antes, propõe e só aplica o que for aprovado.
 
-| Tema | Repositório | Estado |
-|---|---|---|
-| Espaço e desempenho do Mac | `otimizar-mac` | feito; painel a testar |
-| Internet de casa | `otimizar-internet` | 5 GHz no canal 149; medição agendada |
-| Bloqueio de anúncios | sem repositório próprio (ver PESQUISA.md) | DNS no modem aplicado |
-| TV | `otimizar-tv` | primeira versão; ajustes na TV pendentes |
+| Pasta | O que faz |
+|---|---|
+| [otimizar-mac](otimizar-mac) | Espaço em disco e desempenho do Mac |
+| [otimizar-internet](otimizar-internet) | Wi-Fi e internet de casa |
+| [otimizar-tv](otimizar-tv) | Anúncios e rastreio na TV |
 
-Toda skill nova segue o [MODELO.md](MODELO.md). O repositório de um tema só é criado
-quando o trabalho nele começar. Ideias já levantadas: [PESQUISA.md](PESQUISA.md).
+Toda skill segue o [MODELO.md](MODELO.md). Estudos e ideias em [PESQUISA.md](PESQUISA.md).
+
+Feito com o [Claude Code](https://claude.com/claude-code): as decisões de produto e as regras são minhas, e o código foi escrito com a IA.
