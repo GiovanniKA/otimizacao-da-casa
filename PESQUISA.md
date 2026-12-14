@@ -23,6 +23,8 @@ Plano contratado: 750 Mbps. A distância continua sendo o limite principal.
 
 Ficar no 149; 80 MHz ou Auto empatam. O 36 foi pior. Na rede de 2,4 GHz, do mesmo lugar: 27 Mbps.
 
+**Estado final: canal 149, largura Auto.** Medida final: 216 para baixar, 95 para enviar, ping 7 / 35 ms.
+
 ## Testado e sem problema
 - DNS: o do modem responde em 7 ms (mediana), igual aos públicos (6 a 9 ms). Não vale trocar por velocidade.
 - MTU 1500, sem VPN.

@@ -20,6 +20,8 @@ Referência de sinal (dBm): acima de -60 bom; de -60 a -70 razoável; abaixo de 
 
 ## Modem
 
+- A sessão pode cair durante uma medição de 3 minutos: não deixe o modem num teste pior enquanto mede sem ter como voltar; avise a pessoa de que talvez precise entrar de novo.
+
 - Primeiro teste barato: se o 5 GHz está em Auto num canal de 100 a 128, experimente o 149 (ver PESQUISA.md).
 - Depois do Apply o computador pode voltar na rede de 2,4 GHz: confira `banda_ghz` antes de comparar.
 - A sessão do modem expira rápido; peça para a pessoa entrar só na hora de mexer.
