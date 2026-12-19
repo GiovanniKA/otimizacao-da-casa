@@ -14,4 +14,4 @@ Toda skill segue o [MODELO.md](MODELO.md). Estudos e ideias em [PESQUISA.md](PES
 
 MIT, veja [LICENSE](LICENSE).
 
-Feito com o [Claude Code](https://claude.com/claude-code): as decisões de produto e as regras são minhas, e o código foi escrito com a IA.
+Feito em conjunto com o [Claude Code](https://claude.com/claude-code), usado como ferramenta de desenvolvimento.
