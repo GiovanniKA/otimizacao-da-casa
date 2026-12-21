@@ -1,6 +1,6 @@
 # Otimização da casa
 
-Skills (comandos do Claude Code) que medem e melhoram uma coisa da casa de cada vez. Cada uma mede antes, propõe e só aplica o que for aprovado.
+Skills (comandos do Claude Code) que medem e melhoram uma coisa da casa de cada vez. Cada uma mede antes e só aplica o que você aprovar.
 
 | Pasta | O que faz |
 |---|---|
@@ -8,7 +8,7 @@ Skills (comandos do Claude Code) que medem e melhoram uma coisa da casa de cada 
 | [otimizar-internet](otimizar-internet) | Wi-Fi e internet de casa |
 | [otimizar-tv](otimizar-tv) | Anúncios e rastreio na TV |
 
-Toda skill segue o [MODELO.md](MODELO.md). Estudos e ideias em [PESQUISA.md](PESQUISA.md).
+Todas seguem o [MODELO.md](MODELO.md). Estudos em [PESQUISA.md](PESQUISA.md).
 
 ## Licença
 
